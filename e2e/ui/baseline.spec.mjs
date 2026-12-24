@@ -40,13 +40,17 @@ for (const viewport of VIEWPORTS) {
       }
       // The responsive shell can finish its final grid commit after the
       // semantic camera marker; capture only after that composition settles.
-      await page.waitForTimeout(350);
-      await expect(page).toHaveScreenshot(`${mode}-${viewport.name}.png`, {
-        animations: "disabled",
-        caret: "hide",
-        fullPage: true,
-        maxDiffPixelRatio: 0.002
-      });
+      // Only macOS snapshots are committed, so other systems have nothing to
+      // compare against. They still run every other assertion in this test.
+      if (process.platform === "darwin") {
+        await page.waitForTimeout(350);
+        await expect(page).toHaveScreenshot(`${mode}-${viewport.name}.png`, {
+          animations: "disabled",
+          caret: "hide",
+          fullPage: true,
+          maxDiffPixelRatio: 0.002
+        });
+      }
       expect(consoleEvents.errors, consoleEvents.errors.join("\n")).toEqual([]);
       expect(consoleEvents.warnings, consoleEvents.warnings.join("\n")).toEqual([]);
     });
