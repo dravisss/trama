@@ -30,7 +30,7 @@ test("Inspector edita uma variável selecionada e o undo restaura o canvas", asy
   await expect(label).toHaveValue("Demanda revisada");
   await expect.poll(() => writes.length).toBeGreaterThan(0);
 
-  await page.keyboard.press("Meta+z");
+  await page.keyboard.press("ControlOrMeta+z");
   await expect(label).toHaveValue("Demanda");
 });
 
@@ -48,6 +48,6 @@ test("Inspector edita uma relação selecionada sem remontar o canvas", async ({
   await page.locator("#dock-inspector-form").evaluate(form => form.requestSubmit());
   await expect(description).toHaveValue("Descrição causal revisada.");
 
-  await page.keyboard.press("Meta+z");
+  await page.keyboard.press("ControlOrMeta+z");
   await expect(description).toHaveValue(original);
 });
